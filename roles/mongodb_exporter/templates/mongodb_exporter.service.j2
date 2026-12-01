@@ -63,6 +63,9 @@ ExecStart={{ mongodb_exporter_binary_install_dir }}/mongodb_exporter \
 {% if mongodb_exporter_web_telemetry_path != "/metrics" -%}
     --web.telemetry-path={{ mongodb_exporter_web_telemetry_path }} \
 {% endif %}
+{% if mongodb_exporter_split_cluster -%}
+    --split-cluster \
+{% endif -%}
     --web.listen-address={{ mongodb_exporter_web_listen_address }} \
     --mongodb.uri={{ mongodb_exporter_uri }}
 

@@ -53,6 +53,10 @@ argument_specs:
         description: "MongoDB connection URI"
         required: true
         type: "str"
+      mongodb_exporter_split_cluster:
+        description: "Treat cluster members from the connection URI as separate targets."
+        type: bool
+        default: false
       mongodb_exporter_collectors:
         description:
           - "List collectors from L(documantation, https://github.com/percona/mongodb_exporter/blob/main/REFERENCE.md)."
